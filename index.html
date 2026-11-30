@@ -1,0 +1,3042 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Little Date Night ♡</title>
+
+    <!-- Google Fonts: Playfair Display (Romantic Serif), Plus Jakarta Sans (Clean Modern UI), Caveat (Handwritten Love Notes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              blushCream: "#FFF6F8",
+              creamyIvory: "#FFFCF9",
+              softPeach: "#FFEFE8",
+              warmRose: "#E5738A",
+              roseDeep: "#C9546D",
+              berry: "#4A2B35",
+              berrySoft: "#7D5864",
+              softGold: "#D9A05B",
+              goldLight: "#F9EEDB",
+              petal: "#FCE4EC",
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              serif: ['"Playfair Display"', "serif"],
+              hand: ['"Caveat"', "cursive"],
+            },
+            boxShadow: {
+              soft: "0 14px 36px -12px rgba(229, 115, 138, 0.18)",
+              glow: "0 0 28px rgba(229, 115, 138, 0.30)",
+              goldGlow: "0 0 24px rgba(217, 160, 91, 0.38)",
+              letter: "0 24px 54px -16px rgba(74, 43, 53, 0.18)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* =========================================================
+       BASE AESTHETIC, GLASSMORPHISM & CUSTOM ANIMATIONS
+    ========================================================== */
+      body {
+        background-color: #fff6f8;
+        background-image:
+          radial-gradient(
+            circle at 12% 10%,
+            rgba(255, 239, 232, 0.92) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 88% 18%,
+            rgba(252, 228, 236, 0.78) 0%,
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 80% 85%,
+            rgba(217, 160, 91, 0.13) 0%,
+            transparent 48%
+          ),
+          radial-gradient(
+            circle at 18% 82%,
+            rgba(255, 252, 249, 0.95) 0%,
+            transparent 45%
+          );
+        color: #4a2b35;
+        overflow-x: hidden;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fff6f8;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(229, 115, 138, 0.35);
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(229, 115, 138, 0.58);
+      }
+
+      .glass-card {
+        background: rgba(255, 252, 249, 0.8);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 14px 36px -12px rgba(229, 115, 138, 0.15);
+      }
+
+      /* Collapsible Left Sidebar */
+      #sidebar {
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #main-content {
+        transition: padding-left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      body.sidebar-collapsed-desktop #sidebar {
+        transform: translateX(-100%);
+      }
+      body.sidebar-collapsed-desktop #main-content {
+        padding-left: 0 !important;
+      }
+
+      .nav-link.active {
+        background: linear-gradient(
+          135deg,
+          rgba(229, 115, 138, 0.16),
+          rgba(255, 239, 232, 0.9)
+        );
+        color: #c9546d;
+        font-weight: 700;
+        box-shadow: inset 0 0 0 1px rgba(229, 115, 138, 0.3);
+      }
+
+      /* Locked Chapter Appearance */
+      .chapter-locked {
+        display: none;
+      }
+      .chapter-unlocked {
+        display: block;
+        animation: chapterFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes chapterFadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Gentle Shake Micro-interaction */
+      @keyframes gentleShake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-6px);
+        }
+        40% {
+          transform: translateX(6px);
+        }
+        60% {
+          transform: translateX(-4px);
+        }
+        80% {
+          transform: translateX(4px);
+        }
+      }
+      .animate-shake {
+        animation: gentleShake 0.42s ease-in-out;
+      }
+
+      /* Checklist Pop Animation */
+      @keyframes checkPop {
+        0% {
+          transform: scale(0.8);
+        }
+        50% {
+          transform: scale(1.22);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .check-pop {
+        animation: checkPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* Energy Slider */
+      input[type="range"].energy-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 11px;
+        border-radius: 9999px;
+        background: linear-gradient(
+          90deg,
+          #e5738a 0%,
+          #f4b98a 50%,
+          #92d6ae 100%
+        );
+        outline: none;
+      }
+      input[type="range"].energy-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 3px solid #e5738a;
+        box-shadow: 0 4px 12px rgba(229, 115, 138, 0.36);
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      input[type="range"].energy-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.15);
+      }
+      input[type="range"].energy-slider::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 3px solid #e5738a;
+        box-shadow: 0 4px 12px rgba(229, 115, 138, 0.36);
+        cursor: pointer;
+      }
+
+      /* 3D Flip Cards (Memories & Reassurance) */
+      .flip-perspective {
+        perspective: 1100px;
+      }
+      .flip-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        transform-style: preserve-3d;
+      }
+      .flip-card.is-flipped .flip-inner {
+        transform: rotateY(180deg);
+      }
+      .flip-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 1.5rem;
+      }
+      .flip-back {
+        transform: rotateY(180deg);
+      }
+
+      /* Circular SVG Discussion Timer */
+      .timer-ring-circle {
+        transition:
+          stroke-dashoffset 0.35s linear,
+          stroke 0.4s ease;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+      }
+
+      /* Perforated Future Date Tickets */
+      .date-ticket {
+        position: relative;
+        background: linear-gradient(135deg, #fffcf9 0%, #fff3f6 100%);
+        border: 1.5px dashed rgba(229, 115, 138, 0.42);
+        transition:
+          transform 0.28s ease,
+          box-shadow 0.28s ease,
+          border-color 0.28s ease;
+      }
+      .date-ticket::before,
+      .date-ticket::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        background-color: #fff6f8;
+        border: 1.5px solid rgba(229, 115, 138, 0.32);
+        border-radius: 9999px;
+        transform: translateY(-50%);
+        z-index: 5;
+      }
+      .date-ticket::before {
+        left: -10px;
+      }
+      .date-ticket::after {
+        right: -10px;
+      }
+      .date-ticket.claimed {
+        background: linear-gradient(135deg, #fce4ec 0%, #f9eedb 100%);
+        border: 1.5px solid #d9a05b;
+        box-shadow: 0 12px 28px -10px rgba(217, 160, 91, 0.35);
+      }
+
+      @keyframes stampSlam {
+        0% {
+          transform: scale(2.1) rotate(-18deg);
+          opacity: 0;
+        }
+        70% {
+          transform: scale(0.92) rotate(-6deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) rotate(-6deg);
+          opacity: 1;
+        }
+      }
+      .stamp-anim {
+        animation: stampSlam 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      /* 3D Wax-Sealed Envelope */
+      .envelope-stage {
+        perspective: 1100px;
+      }
+      .envelope-flap {
+        transform-origin: top center;
+        transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        backface-visibility: hidden;
+      }
+      .envelope-wrapper.opened .envelope-flap {
+        transform: rotateX(180deg);
+        z-index: 1;
+      }
+      .wax-seal {
+        transition:
+          transform 0.55s ease,
+          opacity 0.55s ease;
+      }
+      .envelope-wrapper.opened .wax-seal {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .letter-reveal {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(28px);
+        transition:
+          max-height 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.95s ease 0.25s,
+          transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      }
+      .letter-reveal.is-open {
+        max-height: 3000px;
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body
+    class="font-sans antialiased selection:bg-warmRose/25 selection:text-berry"
+  >
+    <!-- Ambient Floating Bokeh & Hearts Canvas -->
+    <canvas
+      id="bg-canvas"
+      class="fixed inset-0 pointer-events-none z-0"
+    ></canvas>
+
+    <!-- Celebratory Heart Burst Canvas -->
+    <canvas
+      id="burst-canvas"
+      class="fixed inset-0 pointer-events-none z-50"
+    ></canvas>
+
+    <!-- Reassuring Floating Toast Notification -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-xs sm:max-w-sm"
+    >
+      <div
+        class="glass-card rounded-2xl px-5 py-3.5 flex items-center gap-3 border border-warmRose/35 shadow-glow"
+      >
+        <span id="toast-icon" class="text-xl shrink-0">♡</span>
+        <p
+          id="toast-text"
+          class="text-sm font-semibold text-berry leading-snug"
+        >
+          Sending you the warmest hug right now my lil onee<3
+        </p>
+      </div>
+    </div>
+
+    <!-- =========================================================
+       FIXED TOP GLASSMORPHISM NAVBAR
+  ========================================================== -->
+    <header
+      class="fixed top-0 left-0 right-0 z-40 glass-card border-b border-warmRose/20"
+    >
+      <div
+        class="h-16 max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2"
+      >
+        <!-- Left: Sidebar Toggle + Romantic Brand Title + Live VC Badge -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button
+            id="sidebar-toggle"
+            type="button"
+            aria-label="Toggle date chapters sidebar"
+            class="p-2.5 rounded-xl bg-white/90 hover:bg-petal text-berry border border-warmRose/25 transition active:scale-95"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h12"
+              />
+            </svg>
+          </button>
+
+          <a href="#welcome" class="flex items-center gap-2.5 group">
+            <span
+              class="w-9 h-9 rounded-xl bg-gradient-to-br from-warmRose to-softGold flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                />
+              </svg>
+            </span>
+            <span
+              class="font-serif text-base sm:text-xl font-bold tracking-tight text-berry"
+            >
+              Our Little Date Night ♡
+            </span>
+          </a>
+
+          <!-- Pulsing Live on VC Indicator Badge -->
+          <span
+            class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-petal border border-warmRose/30 text-roseDeep text-xs font-semibold"
+          >
+            <span class="w-2 h-2 rounded-full bg-warmRose animate-pulse"></span>
+            We can see each other❤️
+          </span>
+        </div>
+
+        <!-- Right: Chapter Progress Pill + Send a Hug Button -->
+        <div class="flex items-center gap-2.5">
+          <span
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-softPeach border border-softGold/35 text-berrySoft text-xs font-semibold"
+          >
+            <span>✨</span>
+            <span id="nav-chapter-label">Chapter 1 of 6 ❤️</span>
+          </span>
+
+          <button
+            id="nav-hug-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-warmRose to-[#F19A8E] text-white text-xs sm:text-sm font-semibold shadow-soft hover:shadow-glow hover:scale-[1.03] active:scale-95 transition"
+          >
+            <span>Send a Hug ♡</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Chapter Progress Bar -->
+      <div class="w-full h-1 bg-petal/80 overflow-hidden">
+        <div
+          id="top-progress-bar"
+          class="h-full bg-gradient-to-r from-warmRose via-[#F29D8C] to-softGold transition-all duration-700 ease-out"
+          style="width: 16.6%"
+        ></div>
+      </div>
+    </header>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div
+      id="sidebar-backdrop"
+      class="fixed inset-0 bg-berry/25 backdrop-blur-xs z-30 hidden lg:hidden"
+    ></div>
+
+    <!-- =========================================================
+       COLLAPSIBLE LEFT SIDEBAR WITH LOCKED/UNLOCKED CHAPTERS
+  ========================================================== -->
+    <aside
+      id="sidebar"
+      aria-label="Date Night Chapters"
+      class="fixed top-[68px] left-0 bottom-0 z-30 w-68 max-w-[17rem] glass-card border-r border-warmRose/20 transform -translate-x-full lg:translate-x-0 flex flex-col justify-between p-5 overflow-y-auto"
+    >
+      <div>
+        <div class="px-2.5 mb-4 flex items-center justify-between">
+          <p
+            class="text-[11px] uppercase tracking-widest text-berrySoft font-bold"
+          >
+            Tonight's Chapters
+          </p>
+          <span class="text-xs text-softGold">✦</span>
+        </div>
+
+        <nav class="space-y-1.5" id="sidebar-nav">
+          <a
+            href="#welcome"
+            data-chapter="1"
+            data-section="welcome"
+            class="nav-link active flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-berrySoft hover:bg-petal/70 transition"
+          >
+            <span class="flex items-center gap-2.5">
+              <span
+                class="w-7 h-7 rounded-xl bg-petal flex items-center justify-center text-sm"
+                >🕯️</span
+              >
+              <span>1. Tonight's Plan</span>
+            </span>
+            <span class="chapter-lock-icon text-xs text-roseDeep">🔓</span>
+          </a>
+
+          <a
+            href="#warmup"
+            data-chapter="2"
+            data-section="warmup"
+            class="nav-link flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-berrySoft/60 hover:bg-petal/50 transition"
+          >
+            <span class="flex items-center gap-2.5">
+              <span
+                class="w-7 h-7 rounded-xl bg-softPeach flex items-center justify-center text-sm"
+                >🎲</span
+              >
+              <span>2. Fun Warm Up</span>
+            </span>
+            <span class="chapter-lock-icon text-xs">🔒</span>
+          </a>
+
+          <a
+            href="#deeptalk"
+            data-chapter="3"
+            data-section="deeptalk"
+            class="nav-link flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-berrySoft/60 hover:bg-petal/50 transition"
+          >
+            <span class="flex items-center gap-2.5">
+              <span
+                class="w-7 h-7 rounded-xl bg-goldLight flex items-center justify-center text-sm"
+                >💭</span
+              >
+              <span>3. ❤️ to ❤️</span>
+            </span>
+            <span class="chapter-lock-icon text-xs">🔒</span>
+          </a>
+
+          <a
+            href="#reassurance"
+            data-chapter="4"
+            data-section="reassurance"
+            class="nav-link flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-berrySoft/60 hover:bg-petal/50 transition"
+          >
+            <span class="flex items-center gap-2.5">
+              <span
+                class="w-7 h-7 rounded-xl bg-petal flex items-center justify-center text-sm"
+                >🛡️</span
+              >
+              <span>4. Your Safe Space</span>
+            </span>
+            <span class="chapter-lock-icon text-xs">🔒</span>
+          </a>
+
+          <a
+            href="#future"
+            data-chapter="5"
+            data-section="future"
+            class="nav-link flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-berrySoft/60 hover:bg-petal/50 transition"
+          >
+            <span class="flex items-center gap-2.5">
+              <span
+                class="w-7 h-7 rounded-xl bg-softPeach flex items-center justify-center text-sm"
+                >🎟️</span
+              >
+              <span>5. Our Future</span>
+            </span>
+            <span class="chapter-lock-icon text-xs">🔒</span>
+          </a>
+
+          <a
+            href="#letter"
+            data-chapter="6"
+            data-section="letter"
+            class="nav-link flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-berrySoft/60 hover:bg-petal/50 transition"
+          >
+            <span class="flex items-center gap-2.5">
+              <span
+                class="w-7 h-7 rounded-xl bg-goldLight flex items-center justify-center text-sm"
+                >💌</span
+              >
+              <span>6. A Letter For You ❤️</span>
+            </span>
+            <span class="chapter-lock-icon text-xs">🔒</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Cozy Handwritten Reminder -->
+      <div
+        class="mt-6 rounded-2xl bg-gradient-to-br from-petal/85 via-softPeach/80 to-goldLight/60 p-4 border border-white"
+      >
+        <p class="font-hand text-2xl text-roseDeep leading-snug">
+          “No typing my bachaa ❤️ No rushing on anything ❤️ Just us and
+          conversation ❤️”
+        </p>
+        <p class="text-[11px] text-berrySoft font-medium mt-1">
+          Each chapter unlocks as we go my love ♡
+        </p>
+      </div>
+    </aside>
+
+    <!-- =========================================================
+       MAIN CONTENT AREA
+  ========================================================== -->
+    <main id="main-content" class="relative z-10 pt-20 lg:pl-[17rem] pb-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-8 space-y-24 sm:space-y-28">
+        <!-- =========================================================
+           CHAPTER 1: TONIGHT'S PLAN (#welcome)
+      ========================================================== -->
+        <section id="welcome" class="pt-4 sm:pt-8 scroll-mt-24">
+          <div
+            class="glass-card rounded-[2rem] p-7 sm:p-12 relative overflow-hidden"
+          >
+            <!-- Ambient Warm Blobs -->
+            <div
+              class="absolute -top-16 -left-16 w-52 h-52 bg-softPeach rounded-full blur-3xl pointer-events-none opacity-90"
+            ></div>
+            <div
+              class="absolute -bottom-16 -right-16 w-56 h-56 bg-petal rounded-full blur-3xl pointer-events-none opacity-90"
+            ></div>
+
+            <div class="relative z-10 text-center">
+              <span
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-petal border border-warmRose/25 text-roseDeep text-xs sm:text-sm font-semibold mb-5"
+              >
+                <span>🕯️</span>
+                Chapter 01 • A Special Night Apke Liye ❤️
+              </span>
+
+              <h1
+                class="font-serif text-3xl sm:text-5xl font-bold text-berry leading-tight max-w-2xl mx-auto"
+              >
+                Welcome to our little date night,
+                <span id="hero-her-name" class="text-roseDeep">My Love</span> ♡
+              </h1>
+
+              <p
+                class="mt-4 text-base sm:text-lg text-berrySoft max-w-xl mx-auto leading-relaxed"
+              >
+                This is a little surprise babyyy ❤️ And I wanted to do this for
+                so long love and today I made it happen for you my love ❤️ I
+                hope you enjoy it and feel loved and cared for tonight ❤️
+              </p>
+            </div>
+
+            <!-- Three Intimate First-Person Cards -->
+            <div
+              class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mt-9"
+            >
+              <div
+                class="rounded-3xl bg-creamyIvory/95 border border-warmRose/20 p-6 shadow-xs hover:shadow-soft transition"
+              >
+                <span
+                  class="w-10 h-10 rounded-2xl bg-petal flex items-center justify-center text-xl mb-3"
+                  >🌙</span
+                >
+                <h2 class="font-serif text-lg font-bold text-berry">
+                  About Tonight's Date
+                </h2>
+                <p
+                  class="mt-2 text-xs sm:text-sm text-berrySoft leading-relaxed"
+                >
+                  We'll be spending a cozy plus us plus a litte fun with some
+                  important for us too ❤️ I want you to relax ache se and be
+                  yourself okie bachaaa ❤️ I'll be too ❤️
+                </p>
+              </div>
+
+              <div
+                class="rounded-3xl bg-creamyIvory/95 border border-warmRose/20 p-6 shadow-xs hover:shadow-soft transition"
+              >
+                <span
+                  class="w-10 h-10 rounded-2xl bg-softPeach flex items-center justify-center text-xl mb-3"
+                  >🌷</span
+                >
+                <h2 class="font-serif text-lg font-bold text-berry">
+                  Why I Wanted This For You
+                </h2>
+                <p
+                  class="mt-2 text-xs sm:text-sm text-berrySoft leading-relaxed"
+                >
+                  I wanted to check up on you as a person, physically, mentally,
+                  and emotionally to make sure you feel truly heard, cared for,
+                  and reminded that you never have to carry everything alone ❤️
+                </p>
+              </div>
+
+              <div
+                class="rounded-3xl bg-creamyIvory/95 border border-warmRose/20 p-6 shadow-xs hover:shadow-soft transition"
+              >
+                <span
+                  class="w-10 h-10 rounded-2xl bg-goldLight flex items-center justify-center text-xl mb-3"
+                  >💗</span
+                >
+                <h2 class="font-serif text-lg font-bold text-berry">
+                  Why I Wanted This For Us
+                </h2>
+                <p
+                  class="mt-2 text-xs sm:text-sm text-berrySoft leading-relaxed"
+                >
+                  I wanted to strengthen our bond, laugh together like we always
+                  do, celebrate the trust we've built and remind you how deeply
+                  and genuinely you are loved by me and know everything inside
+                  you and you know about me ❤️
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive 4-Item Cozy Date Setup Checklist -->
+            <div
+              class="relative z-10 mt-8 rounded-3xl bg-white/85 border border-warmRose/25 p-6 sm:p-7"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 mb-4"
+              >
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-berry">
+                    Cozy Date Setup Checklist
+                  </h3>
+                  <p class="text-xs sm:text-sm text-berrySoft">
+                    Tap each one as we get settled on our laptops together:
+                  </p>
+                </div>
+                <span
+                  id="checklist-count-badge"
+                  class="px-3 py-1 rounded-full bg-petal text-roseDeep text-xs font-bold"
+                >
+                  0 / 4 Ready
+                </span>
+              </div>
+
+              <div
+                class="grid grid-cols-1 sm:grid-cols-2 gap-3"
+                id="setup-checklist-grid"
+              >
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Primary CTA: Start Our Date Night -->
+            <div class="relative z-10 mt-8 text-center">
+              <button
+                id="btn-start-date"
+                type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full bg-gradient-to-r from-roseDeep via-warmRose to-[#F19A8E] text-white font-semibold text-base shadow-glow hover:scale-[1.03] active:scale-95 transition"
+              >
+                <span>Start Our Date Night ♡</span>
+              </button>
+              <p class="text-xs text-berrySoft mt-2.5">
+                Unlocks Chapter 2: Fun Warm Up &amp; Starters ✨
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           CHAPTER 2: FUN WARM-UP & STARTERS (#warmup)
+      ========================================================== -->
+        <section id="warmup" class="chapter-locked scroll-mt-24">
+          <div class="mb-7 text-center sm:text-left">
+            <span
+              class="text-xs uppercase tracking-widest font-bold text-roseDeep"
+              >Chapter 02 • Playful &amp; Lighthearted</span
+            >
+            <h2
+              class="font-serif text-3xl sm:text-4xl font-bold text-berry mt-1"
+            >
+              Fun Warm Up &amp; Starters
+            </h2>
+            <p class="text-berrySoft mt-2 max-w-2xl">
+              Before we dive into the main thingy baby, let's ease in, check
+              vibe tonight and play a couple of quick live games sath mein ❤️
+            </p>
+          </div>
+
+          <div class="space-y-7">
+            <!-- A) How Are You Arriving Tonight? -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+              <div class="flex items-center gap-3 mb-5">
+                <span
+                  class="w-10 h-10 rounded-2xl bg-petal flex items-center justify-center text-xl"
+                  >🧸</span
+                >
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-berry">
+                    A) How Are You Arriving Tonight?
+                  </h3>
+                  <p class="text-xs sm:text-sm text-berrySoft">
+                    Tap the vibe that matches you right this second I left a
+                    note for each one ❤️
+                  </p>
+                </div>
+              </div>
+
+              <!-- 6 Clickable Cute Mood Cards -->
+              <div
+                class="grid grid-cols-2 sm:grid-cols-3 gap-3"
+                id="warmup-mood-grid"
+              >
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Tailored First-Person Response -->
+              <div
+                id="warmup-mood-reply"
+                class="hidden mt-5 rounded-2xl bg-gradient-to-r from-petal/90 via-softPeach/85 to-goldLight/65 border border-warmRose/25 p-4 sm:p-5"
+              >
+                <p class="font-hand text-2xl text-roseDeep mb-0.5">
+                  From me to you ♡
+                </p>
+                <p
+                  id="warmup-mood-reply-text"
+                  class="text-sm sm:text-base font-medium text-berry leading-relaxed"
+                ></p>
+              </div>
+
+              <!-- 0-100% Life & Social Battery Slider -->
+              <div class="mt-7 pt-6 border-t border-warmRose/15">
+                <div
+                  class="flex flex-wrap items-center justify-between gap-2 mb-3"
+                >
+                  <label
+                    for="battery-slider"
+                    class="text-sm font-bold text-berry flex items-center gap-2"
+                  >
+                    <span>🔋 Your Life &amp; Social Battery Right Now</span>
+                  </label>
+                  <div class="flex items-center gap-2.5">
+                    <div
+                      class="w-16 h-6 rounded-md border-2 border-berry/40 p-0.5 flex items-center relative bg-white"
+                    >
+                      <div
+                        id="battery-fill"
+                        class="h-full rounded-xs transition-all duration-300"
+                        style="width: 65%; background-color: #e8c07d"
+                      ></div>
+                      <div
+                        class="w-1.5 h-2.5 bg-berry/40 rounded-r-sm absolute -right-2"
+                      ></div>
+                    </div>
+                    <span
+                      id="battery-value"
+                      class="text-sm font-bold text-roseDeep min-w-[3rem] text-right"
+                      >65%</span
+                    >
+                  </div>
+                </div>
+
+                <input
+                  id="battery-slider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="65"
+                  class="energy-slider w-full"
+                />
+
+                <div
+                  class="mt-3.5 rounded-2xl bg-softPeach/75 border border-warmRose/20 px-4 py-3 text-sm font-medium text-berry flex items-start gap-2.5"
+                >
+                  <span class="text-base mt-0.5">💌</span>
+                  <p id="battery-message">
+                    You're holding steady tonight let's keep the energy warm,
+                    gentle and easyyyy ❤️
+                  </p>
+                </div>
+              </div>
+
+              <!-- Late-Night Craving Picker -->
+              <div class="mt-7 pt-6 border-t border-warmRose/15">
+                <p class="text-sm font-bold text-berry mb-1">
+                  🍓 Late Night Craving Check
+                </p>
+                <p class="text-xs text-berrySoft mb-3">
+                  If I could teleport one thing to your desk right now, what are
+                  you picking? (you can't say "me" or "us" hehe ❤️)
+                </p>
+                <div class="flex flex-wrap gap-2.5" id="craving-pills-grid">
+                  <!-- Rendered by JS -->
+                </div>
+                <p
+                  id="craving-reply"
+                  class="hidden mt-3 text-xs sm:text-sm font-semibold text-roseDeep"
+                ></p>
+              </div>
+            </div>
+
+            <!-- B) Live VC "This or That" (5 Rounds + 3, 2, 1 Countdown) -->
+            <div
+              class="glass-card rounded-3xl p-6 sm:p-8 border border-softGold/30"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 mb-5"
+              >
+                <div class="flex items-center gap-3">
+                  <span
+                    class="w-10 h-10 rounded-2xl bg-goldLight flex items-center justify-center text-xl"
+                    >🎙️</span
+                  >
+                  <div>
+                    <h3 class="font-serif text-xl font-bold text-berry">
+                      B) “This or That”
+                    </h3>
+                    <p class="text-xs sm:text-sm text-berrySoft">
+                      Pick yours silently, hit the countdown and shout it
+                      together on 1!
+                    </p>
+                  </div>
+                </div>
+                <span
+                  id="tot-round-badge"
+                  class="px-3.5 py-1 rounded-full bg-goldLight text-softGold border border-softGold/30 text-xs font-bold"
+                >
+                  Round 1 of 5
+                </span>
+              </div>
+
+              <!-- Round Question -->
+              <p
+                id="tot-prompt"
+                class="text-center font-serif text-lg sm:text-2xl font-bold text-berry my-4"
+              >
+                Our ideal cozy night in together:
+              </p>
+
+              <!-- Two Cute Choice Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                <button
+                  id="tot-option-a"
+                  type="button"
+                  class="p-6 rounded-3xl bg-white/90 border-2 border-warmRose/25 hover:border-warmRose text-center transition active:scale-95 flex flex-col items-center justify-center gap-2 min-h-[135px]"
+                >
+                  <span id="tot-icon-a" class="text-3xl">🎬</span>
+                  <span
+                    id="tot-label-a"
+                    class="font-serif text-lg font-bold text-berry"
+                    >Blanket Fort &amp; Movie Marathon</span
+                  >
+                  <span
+                    id="tot-tag-a"
+                    class="text-[11px] font-bold uppercase tracking-wider text-berrySoft/70"
+                    >Tap to lock your pick</span
+                  >
+                </button>
+
+                <button
+                  id="tot-option-b"
+                  type="button"
+                  class="p-6 rounded-3xl bg-white/90 border-2 border-warmRose/25 hover:border-warmRose text-center transition active:scale-95 flex flex-col items-center justify-center gap-2 min-h-[135px]"
+                >
+                  <span id="tot-icon-b" class="text-3xl">🎶</span>
+                  <span
+                    id="tot-label-b"
+                    class="font-serif text-lg font-bold text-berry"
+                    >Late Night Talk &amp; Sharing Songs</span
+                  >
+                  <span
+                    id="tot-tag-b"
+                    class="text-[11px] font-bold uppercase tracking-wider text-berrySoft/70"
+                    >Tap to lock your pick</span
+                  >
+                </button>
+              </div>
+
+              <!-- Live 3, 2, 1 Countdown & Round Controls -->
+              <div class="mt-6 flex flex-col items-center gap-3">
+                <button
+                  id="btn-tot-countdown"
+                  type="button"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-warmRose to-[#F19A8E] text-white text-sm font-semibold shadow-soft hover:shadow-glow active:scale-95 transition"
+                >
+                  <span id="tot-countdown-text"
+                    >3, 2, 1 — Say It Together! 🎙️</span
+                  >
+                </button>
+
+                <div class="flex items-center gap-3 mt-1">
+                  <button
+                    id="btn-tot-prev"
+                    type="button"
+                    class="px-4 py-2 rounded-full bg-white hover:bg-softPeach text-berrySoft text-xs font-semibold border border-warmRose/25 transition disabled:opacity-40"
+                  >
+                    ← Previous
+                  </button>
+                  <div id="tot-dots" class="flex items-center gap-1.5"></div>
+                  <button
+                    id="btn-tot-next"
+                    type="button"
+                    class="px-4 py-2 rounded-full bg-white hover:bg-petal text-roseDeep text-xs font-semibold border border-warmRose/30 transition"
+                  >
+                    Next Round →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- C) A Little Look Back (4 Interactive 3D Flip Cards) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+              <div class="flex items-center gap-3 mb-5">
+                <span
+                  class="w-10 h-10 rounded-2xl bg-softPeach flex items-center justify-center text-xl"
+                  >✨</span
+                >
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-berry">
+                    C) A Little Look Back (Remember When...)
+                  </h3>
+                  <p class="text-xs sm:text-sm text-berrySoft">
+                    Not the whole past just four tiny, warm reminders of us ❤️
+                    Tap each card to flip it ❤️
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+                id="memory-flip-grid"
+              >
+                <!-- Rendered by JS from CONFIG.MEMORIES -->
+              </div>
+            </div>
+
+            <!-- Unlock Chapter 3 CTA -->
+            <div class="text-center pt-2">
+              <button
+                id="btn-unlock-deeptalk"
+                type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full bg-gradient-to-r from-roseDeep via-warmRose to-[#F19A8E] text-white font-semibold text-base shadow-glow hover:scale-[1.03] active:scale-95 transition"
+              >
+                <span>We're Warmed Up — Begin Heart to Heart ♡</span>
+              </button>
+              <p class="text-xs text-berrySoft mt-2">
+                Unlocks Chapter 3: Deep Check In &amp; Heart to Heart 💭
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           CHAPTER 3: DEEP CHECK-IN & HEART-TO-HEART (#deeptalk)
+      ========================================================== -->
+        <section id="deeptalk" class="chapter-locked scroll-mt-24">
+          <div class="mb-7 text-center sm:text-left">
+            <span
+              class="text-xs uppercase tracking-widest font-bold text-roseDeep"
+              >Chapter 03 • Us ❤️</span
+            >
+            <h2
+              class="font-serif text-3xl sm:text-4xl font-bold text-berry mt-1"
+            >
+              Deep Check In &amp; Heart to Heart
+            </h2>
+            <p class="text-berrySoft mt-2 max-w-2xl">
+              No typing here just us talking honestly on call ❤️ Each question
+              stays locked until we've spent at least 20 seconds talking it
+              through and both confirmed we listened with our whole hearts baby
+              ❤️
+            </p>
+          </div>
+
+          <!-- Single-Question Gated Stage -->
+          <div
+            id="deeptalk-card-shell"
+            class="glass-card rounded-[2rem] p-6 sm:p-10 border-2 border-warmRose/25 shadow-soft relative overflow-hidden"
+          >
+            <!-- Top Question Progress Header -->
+            <div
+              class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-warmRose/15"
+            >
+              <div class="flex items-center gap-2">
+                <span
+                  id="dt-badge"
+                  class="px-3.5 py-1 rounded-full bg-petal text-roseDeep text-xs font-bold"
+                >
+                  Question 1 of 9
+                </span>
+                <span id="dt-theme" class="text-xs font-semibold text-softGold">
+                  • Your Inner World
+                </span>
+              </div>
+
+              <!-- 9 Progress Dots -->
+              <div
+                id="dt-progress-dots"
+                class="flex items-center gap-1.5"
+              ></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="my-7 sm:my-9 text-center max-w-2xl mx-auto">
+              <p class="font-hand text-2xl text-roseDeep mb-2">
+                Ask each other &amp; talk this out slowly ♡
+              </p>
+              <h3
+                id="dt-question-text"
+                class="font-serif text-2xl sm:text-3xl font-bold text-berry leading-snug"
+              >
+                <!-- Populated by JS -->
+              </h3>
+              <p
+                id="dt-subhint"
+                class="mt-3 text-xs sm:text-sm text-berrySoft italic"
+              >
+                <!-- Populated by JS -->
+              </p>
+            </div>
+
+            <!-- Gate Part 1: Circular Animated 20-Second Discussion Timer -->
+            <div
+              class="rounded-3xl bg-creamyIvory/95 border border-warmRose/20 p-5 sm:p-6 max-w-xl mx-auto"
+            >
+              <div
+                class="flex flex-col sm:flex-row items-center gap-4 sm:gap-5"
+              >
+                <!-- Circular SVG Timer -->
+                <div
+                  class="relative w-20 h-20 shrink-0 flex items-center justify-center"
+                >
+                  <svg class="w-20 h-20" viewBox="0 0 80 80">
+                    <circle
+                      cx="40"
+                      cy="40"
+                      r="34"
+                      fill="none"
+                      stroke="#FCE4EC"
+                      stroke-width="6"
+                    />
+                    <circle
+                      id="dt-timer-ring"
+                      class="timer-ring-circle"
+                      cx="40"
+                      cy="40"
+                      r="34"
+                      fill="none"
+                      stroke="#E5738A"
+                      stroke-width="6"
+                      stroke-linecap="round"
+                      stroke-dasharray="213.63"
+                      stroke-dashoffset="0"
+                    />
+                  </svg>
+                  <span
+                    id="dt-timer-number"
+                    class="absolute font-serif text-lg font-bold text-berry"
+                    >20s</span
+                  >
+                </div>
+
+                <div class="text-center sm:text-left">
+                  <p
+                    id="dt-timer-title"
+                    class="text-sm sm:text-base font-bold text-berry"
+                  >
+                    Talk this out together on call first...
+                  </p>
+                  <p
+                    id="dt-timer-subtitle"
+                    class="text-xs text-berrySoft mt-1 leading-relaxed"
+                  >
+                    Take a deep breath, share out loud and let there be zero
+                    rush ❤️ Once the timer finishes and we both confirm below,
+                    the next question unlocks okie my lobbb ❤️
+                  </p>
+                </div>
+              </div>
+
+              <!-- Gate Part 2: Two Mutual Confirmation Toggles -->
+              <div class="mt-5 pt-5 border-t border-warmRose/15 space-y-3">
+                <label
+                  class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-warmRose/25 cursor-pointer hover:border-warmRose/55 transition select-none"
+                >
+                  <span class="text-xs sm:text-sm font-semibold text-berry"
+                    >I shared honestly from my heart ♡</span
+                  >
+                  <span class="relative inline-flex items-center shrink-0">
+                    <input
+                      id="dt-check-1"
+                      type="checkbox"
+                      class="sr-only peer"
+                    />
+                    <span
+                      class="w-12 h-7 bg-petal rounded-full peer peer-checked:bg-gradient-to-r peer-checked:from-warmRose peer-checked:to-[#F19A8E] transition-all"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-xs transition-transform peer-checked:translate-x-5"
+                    ></span>
+                  </span>
+                </label>
+
+                <label
+                  class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-warmRose/25 cursor-pointer hover:border-warmRose/55 transition select-none"
+                >
+                  <span class="text-xs sm:text-sm font-semibold text-berry"
+                    >We listened to each other without rushing ♡</span
+                  >
+                  <span class="relative inline-flex items-center shrink-0">
+                    <input
+                      id="dt-check-2"
+                      type="checkbox"
+                      class="sr-only peer"
+                    />
+                    <span
+                      class="w-12 h-7 bg-petal rounded-full peer peer-checked:bg-gradient-to-r peer-checked:from-warmRose peer-checked:to-[#F19A8E] transition-all"
+                    ></span>
+                    <span
+                      class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-xs transition-transform peer-checked:translate-x-5"
+                    ></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Gate Part 3: Locked/Unlocked Next Question Button -->
+            <div class="mt-7 text-center">
+              <button
+                id="btn-dt-next"
+                type="button"
+                aria-disabled="true"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-sm sm:text-base font-semibold transition bg-petal/80 text-berrySoft/60 border border-warmRose/20 cursor-not-allowed"
+              >
+                <span id="btn-dt-next-icon">🔒</span>
+                <span id="btn-dt-next-label">Next Question →</span>
+              </button>
+              <p id="dt-gate-status" class="text-xs text-berrySoft mt-2">
+                Waiting for the 20s talk timer &amp; both heart confirmations
+                above ♡
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           CHAPTER 4: YOUR SAFE SPACE — REASSURANCE & TRUST (#reassurance)
+      ========================================================== -->
+        <section id="reassurance" class="chapter-locked scroll-mt-24">
+          <div class="mb-7 text-center sm:text-left">
+            <span
+              class="text-xs uppercase tracking-widest font-bold text-roseDeep"
+              >Chapter 04 • Written From My Heart</span
+            >
+            <h2
+              class="font-serif text-3xl sm:text-4xl font-bold text-berry mt-1"
+            >
+              Your Safe Space — Reassurance &amp; Trust
+            </h2>
+            <p class="text-berrySoft mt-2 max-w-2xl">
+              Thank you for sharing your heart with me tonight ❤️ Whenever your
+              mind gets loud or life feels heavy, come back and tap any of these
+              cards baby ❤️ Each one is a little reminder of how deeply and
+              endlessly you are loved, cherished and safe with me ❤️
+            </p>
+          </div>
+
+          <!-- 6 Interactive 3D Flip Reassurance Cards -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            id="reassurance-flip-grid"
+          >
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- 4 Interactive "Tap-to-Seal Promises" -->
+          <div
+            class="mt-8 glass-card rounded-3xl p-6 sm:p-8 border border-softGold/35"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-berry">
+                  My Promises To You
+                </h3>
+                <p class="text-xs sm:text-sm text-berrySoft">
+                  Tap each promise to stamp a glowing rose gold wax seal onto it
+                  ❤️
+                </p>
+              </div>
+              <span class="font-hand text-2xl text-softGold"
+                >Tap to seal ♡</span
+              >
+            </div>
+
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+              id="promises-grid"
+            >
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           CHAPTER 5: OUR FUTURE TOGETHER (#future)
+      ========================================================== -->
+        <section id="future" class="chapter-locked scroll-mt-24">
+          <div class="mb-7 text-center sm:text-left">
+            <span
+              class="text-xs uppercase tracking-widest font-bold text-roseDeep"
+              >Chapter 05 • Everything Ahead Of Us ❤️</span
+            >
+            <h2
+              class="font-serif text-3xl sm:text-4xl font-bold text-berry mt-1"
+            >
+              Our Future Together
+            </h2>
+            <p class="text-berrySoft mt-2 max-w-2xl">
+              I love you every day my loveee and I want you to know that I will
+              always be here for you and I will always support you in every way
+              possible ❤️ I want us to grow together and build a life full of
+              love, laughter and happiness ❤️
+            </p>
+          </div>
+
+          <!-- 3 "Where We're Headed" Vision Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="glass-card rounded-3xl p-6 border border-warmRose/20">
+              <span
+                class="w-11 h-11 rounded-2xl bg-petal flex items-center justify-center text-xl mb-3"
+                >🌱</span
+              >
+              <h3 class="font-serif text-lg font-bold text-berry">
+                Growing Stronger Side by Side ❤️
+              </h3>
+              <p class="mt-2 text-xs sm:text-sm text-berrySoft leading-relaxed">
+                Cheering for your goals, holding your hand through every
+                transition and becoming each other's teammate year after year
+                and till eternity ❤️
+              </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 border border-warmRose/20">
+              <span
+                class="w-11 h-11 rounded-2xl bg-softPeach flex items-center justify-center text-xl mb-3"
+                >☕</span
+              >
+              <h3 class="font-serif text-lg font-bold text-berry">
+                Everyday Moments Together
+              </h3>
+              <p class="mt-2 text-xs sm:text-sm text-berrySoft leading-relaxed">
+                Grocery runs that turn into inside jokes like we did in Chennai
+                ❤️, sleepy morning coffees, kitchen dancing and turning ordinary
+                days int our favoutire memories ❤️
+              </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 border border-warmRose/20">
+              <span
+                class="w-11 h-11 rounded-2xl bg-goldLight flex items-center justify-center text-xl mb-3"
+                >🏡</span
+              >
+              <h3 class="font-serif text-lg font-bold text-berry">
+                A Peaceful, Happy Life ❤️
+              </h3>
+              <p class="mt-2 text-xs sm:text-sm text-berrySoft leading-relaxed">
+                Building a home and a bond that always feels like exhale brethe
+                full of softness, deep trust, laughter and knowing each other no
+                other person can ❤️
+              </p>
+            </div>
+          </div>
+
+          <!-- 6 Interactive Perforated "Date & Future Tickets" -->
+          <div
+            class="mt-8 glass-card rounded-3xl p-6 sm:p-8 border border-warmRose/25"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-berry">
+                  Your Future Date &amp; Cuddle Tickets
+                </h3>
+                <p class="text-xs sm:text-sm text-berrySoft">
+                  Tap any ticket to claim it redeemable whenever you say the
+                  word!
+                </p>
+              </div>
+              <span
+                id="claimed-tickets-badge"
+                class="px-3.5 py-1 rounded-full bg-goldLight text-softGold border border-softGold/30 text-xs font-bold"
+              >
+                0 / 6 Claimed
+              </span>
+            </div>
+
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+              id="future-tickets-grid"
+            >
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           CHAPTER 6: A LETTER FROM ME TO YOU (#letter)
+      ========================================================== -->
+        <section id="letter" class="chapter-locked scroll-mt-24">
+          <div class="mb-7 text-center">
+            <span
+              class="text-xs uppercase tracking-widest font-bold text-roseDeep"
+              >Chapter 06 • For Your Eyes Only</span
+            >
+            <h2
+              class="font-serif text-3xl sm:text-4xl font-bold text-berry mt-1"
+            >
+              A Letter From Me To You
+            </h2>
+            <p class="text-berrySoft mt-2">
+              Tap the wax seal below to open my letter to you babyyy ❤️
+            </p>
+          </div>
+
+          <div class="max-w-xl mx-auto">
+            <!-- Interactive 3D Wax-Sealed Envelope -->
+            <div class="envelope-stage">
+              <div
+                id="envelope-wrapper"
+                role="button"
+                tabindex="0"
+                aria-label="Tap the wax seal to open my letter to you"
+                class="envelope-wrapper relative mx-auto w-full max-w-md h-64 sm:h-68 rounded-3xl bg-gradient-to-br from-[#FCE9E3] to-[#F7D7D2] border border-warmRose/35 shadow-soft cursor-pointer select-none overflow-hidden transition hover:shadow-glow"
+              >
+                <!-- Envelope Folds SVG -->
+                <svg
+                  class="absolute inset-0 w-full h-full pointer-events-none"
+                  viewBox="0 0 400 260"
+                  preserveAspectRatio="none"
+                >
+                  <polygon
+                    points="0,260 200,126 400,260"
+                    fill="#FFFCF9"
+                    opacity="0.95"
+                  />
+                  <polygon
+                    points="0,0 165,135 0,260"
+                    fill="#FCE5DE"
+                    opacity="0.80"
+                  />
+                  <polygon
+                    points="400,0 235,135 400,260"
+                    fill="#FCE5DE"
+                    opacity="0.80"
+                  />
+                </svg>
+
+                <!-- Top Triangular Flap -->
+                <div
+                  class="envelope-flap absolute top-0 left-0 right-0 h-38 z-20 pointer-events-none"
+                >
+                  <svg
+                    class="w-full h-full drop-shadow-sm"
+                    viewBox="0 0 400 150"
+                    preserveAspectRatio="none"
+                  >
+                    <polygon points="0,0 400,0 200,142" fill="#F6D0CC" />
+                  </svg>
+                </div>
+
+                <!-- Glowing Rose-Gold Wax Seal -->
+                <div
+                  class="wax-seal absolute top-[52%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-18 h-18 w-[4.5rem] h-[4.5rem] rounded-full bg-gradient-to-br from-roseDeep via-warmRose to-softGold shadow-lg border-4 border-white/60 flex items-center justify-center text-white"
+                >
+                  <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                    />
+                  </svg>
+                </div>
+
+                <!-- Prompt Label -->
+                <div
+                  id="envelope-hint"
+                  class="absolute bottom-4 inset-x-0 text-center z-20 px-4"
+                >
+                  <span
+                    class="font-hand text-xl sm:text-2xl text-roseDeep bg-white/90 px-4 py-1 rounded-full shadow-xs inline-block"
+                  >
+                    Tap the wax seal to open my letter to you 💌
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Revealed Handwritten-Accented Love Letter -->
+            <div id="letter-content" class="letter-reveal mt-6">
+              <div
+                class="rounded-[2rem] bg-creamyIvory border border-warmRose/30 p-7 sm:p-11 shadow-letter"
+              >
+                <div
+                  class="w-20 h-1.5 rounded-full bg-gradient-to-r from-warmRose/65 via-[#F19A8E]/75 to-softGold/75 mx-auto mb-6"
+                ></div>
+
+                <p
+                  id="letter-greeting"
+                  class="font-hand text-3xl sm:text-4xl text-roseDeep mb-5"
+                >
+                  Hellooo My Love,
+                </p>
+
+                <div
+                  id="letter-paragraphs"
+                  class="space-y-4 text-sm sm:text-base text-berry/90 leading-relaxed"
+                >
+                  <!-- Populated cleanly from CONFIG.LETTER -->
+                </div>
+
+                <div
+                  class="mt-8 pt-6 border-t border-warmRose/20 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+                >
+                  <div>
+                    <p
+                      id="letter-signoff"
+                      class="font-hand text-2xl text-berrySoft"
+                    >
+                      Forever in your heart,
+                    </p>
+                    <p
+                      id="letter-signature"
+                      class="font-hand text-3xl sm:text-4xl font-bold text-roseDeep mt-0.5"
+                    >
+                      Yours Always ♡
+                    </p>
+                  </div>
+
+                  <button
+                    id="btn-hug-back"
+                    type="button"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-gradient-to-r from-roseDeep via-warmRose to-[#F19A8E] text-white text-sm font-semibold shadow-glow hover:scale-[1.03] active:scale-95 transition"
+                  >
+                    <span>Hold My Hand &amp; Send a Hug Back ♡</span>
+                  </button>
+                </div>
+
+                <!-- Warm Closing Screen After Sending a Hug Back -->
+                <div
+                  id="closing-screen"
+                  class="hidden mt-7 rounded-3xl bg-gradient-to-br from-petal via-softPeach to-goldLight/75 p-6 sm:p-8 text-center border border-warmRose/30 shadow-soft"
+                >
+                  <span class="text-4xl block mb-2">🫂💕</span>
+                  <h3
+                    class="font-serif text-2xl sm:text-3xl font-bold text-berry"
+                  >
+                    Hug received with my whole heart hehehee!
+                  </h3>
+                  <p
+                    class="mt-2 text-sm sm:text-base text-berrySoft max-w-md mx-auto leading-relaxed"
+                  >
+                    Look up at your camera right now, I'm smiling at you ❤️
+                    Thank you for spending this special night with me bachaaa,
+                    <span id="closing-her-name" class="font-bold text-roseDeep"
+                      >My Love</span
+                    >
+                    I love youuu the most and always will ❤️
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer with Discrete Secret Preview Unlock on Double-Click -->
+        <footer
+          class="pt-6 text-center text-xs font-medium text-berrySoft/75 select-none"
+        >
+          <p>
+            Made from heart with love, trust &amp; just for my bachaaa ❤️
+            <span
+              id="secret-preview-heart"
+              title="Our little date night"
+              class="inline-block cursor-pointer px-1 text-warmRose hover:scale-125 transition"
+              >♡</span
+            >
+          </p>
+        </footer>
+      </div>
+    </main>
+
+    <!-- =========================================================
+       VANILLA JAVASCRIPT: EASY-TO-EDIT CONFIG + INTERACTIVE LOGIC
+  ========================================================== -->
+    <script>
+      (function () {
+        "use strict";
+
+        /* =======================================================
+         EASY-TO-EDIT PERSONALIZATION CONFIG
+         Edit HER_NAME, MY_NAME, MEMORIES, or LETTER anytime!
+      ======================================================== */
+        const CONFIG = {
+          HER_NAME: "My Love",
+          MY_NAME: "Yours Always",
+
+          MEMORIES: [
+            {
+              icon: "✨",
+              frontTitle: "Remember when we first started talking...",
+              backNote:
+                "I still remember how effortless talking to you felt right from the start ❤️ Suddenly, the best part of my day was simply hearing from youuu ❤️",
+            },
+            {
+              icon: "😂",
+              frontTitle: "Remember our funniest late night laugh...",
+              backNote:
+                "Those moments when we laugh until we can barely breathe are my absolute favoriteeee ❤️ Nobody makes my heart feel lighter than you do and no one can ❤️",
+            },
+            {
+              icon: "🤍",
+              frontTitle: "Remember when we chose patience & trust...",
+              backNote:
+                "Every time we leaned in with honesty and softness instead of pulling away, it showed me how real and safe what we have truly is ❤️",
+            },
+            {
+              icon: "🌙",
+              frontTitle: "Remember our quiet calls with nothing to prove...",
+              backNote:
+                "Just being on call with you even when we are tired or quiet feels like coming home ❤️ You are my favorite place to rest ❤️",
+            },
+          ],
+
+          LETTER: {
+            greeting: "Dearest My Love,",
+            paragraphs: [
+              "I built this whole website from scratch solely for you because you mean so much more to me than ordinary texts ever manage to sayyy ❤️ I know love life moves fast and I never want us to get so caught up in the noise that I forget to stop and truly check in on your heart babyyyy ❤️",
+              "I want you to know how deeply proud I am of who you are as a person not just when everything is going smoothly, but on the quiet, tired days when you are quietly carrying so much with love and kindness ❤️",
+              "You never have to shrink your feelings, pretend to be okay or carry heavy thoughts alone when you are with mee ❤️ Thank you for trusting me, for opening up tonight and for letting me love youuuy ❤️ Whenever you need reassurance, a laugh or a safe place to land, I am right here 24/7 ❤️",
+            ],
+            signoff: "Forever in your heart,",
+          },
+        };
+
+        /* =======================================================
+         DATA FOR CHECKLIST, WARM-UP, 9 DEEP QUESTIONS,
+         REASSURANCE CARDS, PROMISES & FUTURE TICKETS
+      ======================================================== */
+        const SETUP_CHECKLIST = [
+          { id: "cam", icon: "📷", label: "Camera on & comfy" },
+          { id: "drink", icon: "🥤", label: "Favorite drink / water nearby" },
+          { id: "focus", icon: "🔕", label: "Distractions paused" },
+          { id: "ready", icon: "💗", label: "Ready for just us" },
+        ];
+
+        const WARMUP_MOODS = [
+          {
+            id: "Cozy & Happy",
+            icon: "🧸",
+            reply:
+              "Seeing you arrive cozy and happy makes my whole night hehe ❤️",
+          },
+          {
+            id: "A Little Tired",
+            icon: "🌙",
+            reply:
+              "You've worked so hard lately ❤️ Zero pressure to bring high energy tonight just lean back, get comfy and let me take care of the vibe ❤️",
+          },
+          {
+            id: "Stressed Lately",
+            icon: "🌊",
+            reply:
+              "Take one slow breath with me right now ❤️ Whatever has been weighing on your shoulders, you don't have to carry it alone tonight ❤️",
+          },
+          {
+            id: "Overthinking",
+            icon: "🫧",
+            reply:
+              "Your mind is completely safe here ❤️ No over explaining needed ❤️ whatever is spinning in your head, I'm right beside you ❤️",
+          },
+          {
+            id: "Excited to See You",
+            icon: "✨",
+            reply:
+              "Look at my face on camera ❤️ I'm smiling from ear to ear! I'll be there but I won't tell u hehehehe ❤️",
+          },
+          {
+            id: "Need Extra Hugs",
+            icon: "🫂",
+            reply:
+              "Sending a million virtual hugs through the screen right now and saving the longest real one for the very second I see youuuu ❤️",
+          },
+        ];
+
+        const CRAVING_OPTIONS = [
+          {
+            icon: "🧋",
+            label: "Iced Coffee / Boba",
+            note: "Consider that our next coffee run locked in ♡",
+          },
+          {
+            icon: "🍵",
+            label: "Warm Tea & Cookies",
+            note: "The coziest combo for a slow night in together!",
+          },
+          {
+            icon: "🍜",
+            label: "Late Night Noodles",
+            note: "Elite midnight snack choice say less!",
+          },
+          {
+            icon: "🍓",
+            label: "Chocolate & Strawberries",
+            note: "Sweetest pick for the sweetest girl ♡",
+          },
+          {
+            icon: "🍨",
+            label: "Ice Cream Tub",
+            note: "Two spoons, one tub, zero sharing rules!",
+          },
+          {
+            icon: "🍕",
+            label: "Cheesy Pizza Slice",
+            note: "Classic comfort food ❤️ I approve 100%!",
+          },
+        ];
+
+        const THIS_OR_THAT_ROUNDS = [
+          {
+            prompt: "Our ideal cozy night in together:",
+            iconA: "🎬",
+            labelA: "Blanket Fort & Movie Marathon",
+            iconB: "🎶",
+            labelB: "Late-Night Talk & Sharing Songs",
+          },
+          {
+            prompt: "If we could teleport right this second:",
+            iconA: "🌌",
+            labelA: "Stargazing on a Quiet Rooftop",
+            iconB: "🚗",
+            labelB: "Midnight Drive With Windows Down",
+          },
+          {
+            prompt: "Which kind of love lands deepest for you:",
+            iconA: "💌",
+            labelA: "Long Handwritten Love Letters",
+            iconB: "🫂",
+            labelB: "Unplanned Forehead Kisses & Hugs",
+          },
+          {
+            prompt: "Our dream lazy Sunday morning:",
+            iconA: "🥞",
+            labelA: "Cooking Messy Pancakes Together",
+            iconB: "🛌",
+            labelB: "Staying in Bed Cuddling Till Noon",
+          },
+          {
+            prompt: "How we spend our next free afternoon:",
+            iconA: "bookstore",
+            emojiA: "📚",
+            labelA: "Bookstore & Cozy Café Hopping",
+            iconB: "sunset",
+            emojiB: "🌅",
+            labelB: "Sunset Picnic With Snacks",
+          },
+        ];
+
+        const DEEP_QUESTIONS = [
+          {
+            theme: "Your Inner World",
+            question:
+              "How have you genuinely been feeling lately not the “I’m fine” version, but the real version underneath?",
+            hint: "Take your time I want to hear the honest version, even if it’s messy or tired",
+          },
+          {
+            theme: "Physical & Daily Care",
+            question:
+              "How has your body been treating you this week sleep, rest, energy and taking care of yourself?",
+            hint: "Tell me what your body has been quietly asking for lately",
+          },
+          {
+            theme: "Mental Load",
+            question:
+              "What has been taking up the most quiet space in your mind lately that you haven’t fully talked through?",
+            hint: "Let it out gently you don’t have to hold it in your head alone",
+          },
+          {
+            theme: "Unseen Strength",
+            question:
+              "What is something you’ve been handling or pushing through recently that deserves way more credit?",
+            hint: "I notice how hard you try let me celebrate you for a moment",
+          },
+          {
+            theme: "Feeling Safe & Loved",
+            question:
+              "In this season of life, what makes you feel the safest, calmest and most cared for by me?",
+            hint: "Be specific I want to love you in the exact way that lands deepest",
+          },
+          {
+            theme: "Quiet Reassurance",
+            question:
+              "Is there any small worry, overthought, or fear you want to set down right here so I can reassure you?",
+            hint: "Zero judgment, infinite patience just us",
+          },
+          {
+            theme: "Proud Of You",
+            question:
+              "When you look at who you are today compared to a year ago, what are you quietly proud of yourself for?",
+            hint: "Big or small growth every step counts",
+          },
+          {
+            theme: "Our Bond & Trust",
+            question:
+              "What is something about our relationship right now that makes your heart feel genuinely grateful or safe?",
+            hint: "Let’s pause and appreciate what we’ve built together",
+          },
+          {
+            theme: "Looking Forward",
+            question:
+              "What is one thing big or tiny that you’re really hoping or wishing for in the next few months?",
+            hint: "So I can cheer for it and help make it happen with you",
+          },
+        ];
+
+        const REASSURANCE_CARDS = [
+          {
+            icon: "🌊",
+            title: "When life feels heavy...",
+            back: "You do not have to carry the whole world on your shoulders ❤️ Lean on me, let me share the weight and take things one gentle hour at a time ❤️",
+            sign: "I am right beside you ♡",
+            gradient: "from-[#E5738A] to-[#F19A8E]",
+          },
+          {
+            icon: "🫧",
+            title: "When your mind overthinks...",
+            back: "You never have to guess where you stand with me ❤️ My feelings for you are steady, clear and guide even when your thoughts feel loud ❤️",
+            sign: "Safe with me, always ✨",
+            gradient: "from-[#D9A05B] to-[#E58A7E]",
+          },
+          {
+            icon: "💗",
+            title: "When distance feels tough...",
+            back: "A screen can never shrink how close you are to my heart bachaaa ❤️ You are my first thought in the morning and my favorite peace at night baby ❤️",
+            sign: "Always close to you 🌙",
+            gradient: "from-[#C9546D] to-[#E5738A]",
+          },
+          {
+            icon: "☁️",
+            title: "When you're tired...",
+            back: "You do not have to perform, entertain, or be “on” for me ❤️ Rest your eyes, be quiet if you want and just let yourself be loved as you are ❤️",
+            sign: "Rest softly, love 🧸",
+            gradient: "from-[#B86B86] to-[#D99B8C]",
+          },
+          {
+            icon: "🔐",
+            title: "About my trust in you...",
+            back: "I trust your heart, your intentions and the bond we are building ❤️ Thank you for being honest, genuine and completely yourself with me ❤️",
+            sign: "Deeply grateful for you 🌸",
+            gradient: "from-[#E5738A] to-[#D9A05B]",
+          },
+          {
+            icon: "🏡",
+            title: "Whenever you need me...",
+            back: "Day or night, happy or overwhelmed, you are never a bother to me ❤️ Call me, text me, or just sit in silence with me ❤️ I am always yours ❤️",
+            sign: "I've got you, forever 🤍",
+            gradient: "from-[#C9546D] to-[#D98B7C]",
+          },
+        ];
+
+        const PROMISES_LIST = [
+          "I promise to always listen with patience and never rush your feelings ❤️",
+          "I promise to protect your trust with honesty, gentleness and consistency ❤️",
+          "I promise to keep checking in on your heart not just how busy your day was ❤️",
+          "I promise to love you on your quiet, tired days just as much as your bright ones ❤️",
+        ];
+
+        const FUTURE_TICKETS = [
+          {
+            code: "NO. 01",
+            icon: "🚗",
+            title: "Late Night Long Drive & Playlist",
+            desc: "Windows cracked, your favorite songs on aux, zero destination needed hehe ❤️",
+          },
+          {
+            code: "NO. 02",
+            icon: "🍝",
+            title: "Cooking Dinner Together",
+            desc: "Music playing in the kitchen while we make our favorite meal (the meal is u ❤️)",
+          },
+          {
+            code: "NO. 03",
+            icon: "🎬",
+            title: "No Phones Cuddle & Movie Marathon",
+            desc: "Phones on Do Not Disturb, cozy blankets and endless snacks with that Unhhh ❤️",
+          },
+          {
+            code: "NO. 04",
+            icon: "🌅",
+            title: "Sunrise Date",
+            desc: "Slow morning coffee watching the sky turn pink and gold with us naked cuddling hehe ❤️",
+          },
+          {
+            code: "NO. 05",
+            icon: "🧳",
+            title: "Spontaneous Weekend Getaway",
+            desc: "Packing a small bag and escaping somewhere peaceful together not having of worrying about anything else ❤️",
+          },
+          {
+            code: "NO. 06",
+            icon: "💋",
+            title: "Unlimited Forehead Kisses Pass",
+            desc: "Valid anytime, anywhere, with zero expiration date ❤️ I will kiss your forehead until you melt into my arms hehe ❤️",
+          },
+        ];
+
+        /* =======================================================
+         APPLICATION STATE
+      ======================================================== */
+        const state = {
+          maxUnlockedChapter: 1,
+          checklist: [],
+          warmupMood: "",
+          battery: 65,
+          craving: "",
+          totRound: 0,
+          totPicks: {},
+          totCountingDown: false,
+          dtIndex: 0,
+          dtSecondsLeft: 20,
+          dtTimerInterval: null,
+          dtCheck1: false,
+          dtCheck2: false,
+          claimedTickets: [],
+        };
+
+        /* =======================================================
+         UTILITIES & TOAST
+      ======================================================== */
+        const toastEl = document.getElementById("toast");
+        const toastText = document.getElementById("toast-text");
+        const toastIcon = document.getElementById("toast-icon");
+        let toastTimeout = null;
+
+        function showToast(msg, icon = "♡") {
+          toastText.textContent = msg;
+          toastIcon.textContent = icon;
+          toastEl.classList.remove("opacity-0", "translate-y-4");
+          toastEl.classList.add("opacity-100", "translate-y-0");
+          clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            toastEl.classList.remove("opacity-100", "translate-y-0");
+            toastEl.classList.add("opacity-0", "translate-y-4");
+          }, 3200);
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        /* =======================================================
+         APPLY PERSONALIZATION CONFIG
+      ======================================================== */
+        function applyConfig() {
+          document.getElementById("hero-her-name").textContent =
+            CONFIG.HER_NAME;
+          document.getElementById("closing-her-name").textContent =
+            CONFIG.HER_NAME;
+          document.getElementById("letter-greeting").textContent =
+            CONFIG.LETTER.greeting || `Dearest ${CONFIG.HER_NAME},`;
+          document.getElementById("letter-signoff").textContent =
+            CONFIG.LETTER.signoff;
+          document.getElementById("letter-signature").textContent =
+            `${CONFIG.MY_NAME} ♡`;
+
+          const paraWrap = document.getElementById("letter-paragraphs");
+          paraWrap.innerHTML = CONFIG.LETTER.paragraphs
+            .map((p) => `<p>${escapeHtml(p)}</p>`)
+            .join("");
+        }
+
+        /* =======================================================
+         GATED CHAPTER UNLOCKING & NAVIGATION
+      ======================================================== */
+        const chapterSections = {
+          1: document.getElementById("welcome"),
+          2: document.getElementById("warmup"),
+          3: document.getElementById("deeptalk"),
+          4: document.getElementById("reassurance"),
+          5: document.getElementById("future"),
+          6: document.getElementById("letter"),
+        };
+
+        const navLinks = document.querySelectorAll(".nav-link");
+        const topProgressBar = document.getElementById("top-progress-bar");
+        const navChapterLabel = document.getElementById("nav-chapter-label");
+
+        function updateProgressUI(activeChapterNum = state.maxUnlockedChapter) {
+          const pct = Math.min(
+            100,
+            Math.round((state.maxUnlockedChapter / 6) * 100),
+          );
+          topProgressBar.style.width = `${pct}%`;
+          navChapterLabel.textContent = `Chapter ${activeChapterNum} of 6`;
+
+          navLinks.forEach((link) => {
+            const ch = Number(link.dataset.chapter);
+            const lockIcon = link.querySelector(".chapter-lock-icon");
+            if (ch <= state.maxUnlockedChapter) {
+              link.classList.remove("text-berrySoft/60");
+              link.classList.add("text-berrySoft");
+              lockIcon.textContent = ch < state.maxUnlockedChapter ? "✓" : "🔓";
+              lockIcon.classList.add("text-roseDeep", "font-bold");
+            } else {
+              link.classList.add("text-berrySoft/60");
+              lockIcon.textContent = "🔒";
+              lockIcon.classList.remove("text-roseDeep", "font-bold");
+            }
+          });
+        }
+
+        function unlockUpToChapter(targetChapter, scrollToTarget = true) {
+          if (targetChapter > state.maxUnlockedChapter) {
+            state.maxUnlockedChapter = targetChapter;
+          }
+
+          for (let ch = 1; ch <= state.maxUnlockedChapter; ch++) {
+            const el = chapterSections[ch];
+            if (el && el.classList.contains("chapter-locked")) {
+              el.classList.remove("chapter-locked");
+              el.classList.add("chapter-unlocked");
+            }
+          }
+
+          updateProgressUI(targetChapter);
+
+          if (targetChapter === 3) {
+            startDeepTalkQuestion(state.dtIndex);
+          }
+
+          if (scrollToTarget && chapterSections[targetChapter]) {
+            setTimeout(() => {
+              chapterSections[targetChapter].scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }, 80);
+          }
+        }
+
+        // Sidebar Toggle & Chapter Click Guard
+        const sidebarToggle = document.getElementById("sidebar-toggle");
+        const sidebar = document.getElementById("sidebar");
+        const backdrop = document.getElementById("sidebar-backdrop");
+
+        function closeMobileSidebar() {
+          sidebar.classList.add("-translate-x-full");
+          backdrop.classList.add("hidden");
+        }
+
+        sidebarToggle.addEventListener("click", () => {
+          if (window.innerWidth >= 1024) {
+            document.body.classList.toggle("sidebar-collapsed-desktop");
+          } else {
+            const isClosed = sidebar.classList.contains("-translate-x-full");
+            if (isClosed) {
+              sidebar.classList.remove("-translate-x-full");
+              backdrop.classList.remove("hidden");
+            } else {
+              closeMobileSidebar();
+            }
+          }
+        });
+
+        backdrop.addEventListener("click", closeMobileSidebar);
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const ch = Number(link.dataset.chapter);
+            if (ch > state.maxUnlockedChapter) {
+              e.preventDefault();
+              link.classList.remove("animate-shake");
+              void link.offsetWidth;
+              link.classList.add("animate-shake");
+              showToast(
+                "Let's enjoy the current part of our date first before unlocking this chapter ♡",
+                "🔒",
+              );
+              return;
+            }
+            if (window.innerWidth < 1024) closeMobileSidebar();
+          });
+        });
+
+        // Scroll Spy for Unlocked Sections
+        const spyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.id;
+                navLinks.forEach((link) => {
+                  const isMatch = link.dataset.section === id;
+                  link.classList.toggle("active", isMatch);
+                  if (isMatch) {
+                    navChapterLabel.textContent = `Chapter ${link.dataset.chapter} of 6`;
+                  }
+                });
+              }
+            });
+          },
+          { rootMargin: "-25% 0px -55% 0px" },
+        );
+        Object.values(chapterSections).forEach((sec) =>
+          spyObserver.observe(sec),
+        );
+
+        // Secret Preview Unlock (Double-click tiny heart in footer)
+        document
+          .getElementById("secret-preview-heart")
+          .addEventListener("dblclick", () => {
+            unlockUpToChapter(6, false);
+            // Also unlock current deep talk question gate for previewing
+            state.dtSecondsLeft = 0;
+            clearInterval(state.dtTimerInterval);
+            updateTimerRingUI();
+            launchHeartBurst(
+              window.innerWidth * 0.5,
+              window.innerHeight * 0.5,
+              45,
+            );
+            showToast("Preview mode: All 6 date chapters unlocked! ✨", "🔓");
+          });
+
+        /* =======================================================
+         CHAPTER 1: COZY CHECKLIST & START BUTTON
+      ======================================================== */
+        const checklistGrid = document.getElementById("setup-checklist-grid");
+        const checklistCountBadge = document.getElementById(
+          "checklist-count-badge",
+        );
+
+        function renderChecklist() {
+          checklistGrid.innerHTML = "";
+          SETUP_CHECKLIST.forEach((item) => {
+            const checked = state.checklist.includes(item.id);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `flex items-center justify-between px-4 py-3.5 rounded-2xl border text-left text-xs sm:text-sm font-semibold transition active:scale-95 ${
+              checked
+                ? "bg-petal border-warmRose text-roseDeep shadow-xs"
+                : "bg-creamyIvory border-warmRose/20 text-berry hover:border-warmRose/55"
+            }`;
+            btn.innerHTML = `
+            <span class="flex items-center gap-2.5">
+              <span class="text-lg">${item.icon}</span>
+              <span>${item.label}</span>
+            </span>
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs transition ${
+              checked
+                ? "bg-warmRose text-white check-pop"
+                : "border-2 border-warmRose/30 text-transparent"
+            }">✓</span>
+          `;
+            btn.addEventListener("click", () => {
+              const idx = state.checklist.indexOf(item.id);
+              if (idx > -1) state.checklist.splice(idx, 1);
+              else state.checklist.push(item.id);
+              renderChecklist();
+            });
+            checklistGrid.appendChild(btn);
+          });
+
+          checklistCountBadge.textContent = `${state.checklist.length} / ${SETUP_CHECKLIST.length} Ready`;
+        }
+
+        document
+          .getElementById("btn-start-date")
+          .addEventListener("click", (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            launchHeartBurst(rect.left + rect.width / 2, rect.top, 38);
+            unlockUpToChapter(2, true);
+            showToast("Chapter 2 unlocked! Let’s warm up together ♡", "🎲");
+          });
+
+        /* =======================================================
+         CHAPTER 2: WARM-UP (MOOD, BATTERY, CRAVING, THIS OR THAT, MEMORIES)
+      ======================================================== */
+        const warmupMoodGrid = document.getElementById("warmup-mood-grid");
+        const warmupMoodReply = document.getElementById("warmup-mood-reply");
+        const warmupMoodReplyText = document.getElementById(
+          "warmup-mood-reply-text",
+        );
+
+        function renderWarmupMoods() {
+          warmupMoodGrid.innerHTML = "";
+          let activeObj = null;
+
+          WARMUP_MOODS.forEach((m) => {
+            const active = state.warmupMood === m.id;
+            if (active) activeObj = m;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `p-4 rounded-2xl border text-center transition active:scale-95 ${
+              active
+                ? "bg-petal border-warmRose shadow-soft scale-[1.02]"
+                : "bg-white/90 border-warmRose/20 hover:border-warmRose/50"
+            }`;
+            btn.innerHTML = `
+            <span class="text-2xl block mb-1.5">${m.icon}</span>
+            <span class="text-xs sm:text-sm font-semibold text-berry">${m.id}</span>
+          `;
+            btn.addEventListener("click", () => {
+              state.warmupMood = m.id;
+              renderWarmupMoods();
+            });
+            warmupMoodGrid.appendChild(btn);
+          });
+
+          if (activeObj) {
+            warmupMoodReplyText.textContent = `${activeObj.icon} ${activeObj.reply}`;
+            warmupMoodReply.classList.remove("hidden");
+          }
+        }
+
+        // Battery Slider
+        const batterySlider = document.getElementById("battery-slider");
+        const batteryValue = document.getElementById("battery-value");
+        const batteryFill = document.getElementById("battery-fill");
+        const batteryMessage = document.getElementById("battery-message");
+
+        function updateBattery(val) {
+          const num = Number(val);
+          batteryValue.textContent = `${num}%`;
+          batteryFill.style.width = `${num}%`;
+
+          if (num <= 25) {
+            batteryFill.style.backgroundColor = "#E5738A";
+            batteryMessage.textContent =
+              "Running on low battery tonight zero pressure to be highenergy, Just get cozy and let me carry the conversation";
+          } else if (num <= 55) {
+            batteryFill.style.backgroundColor = "#F1A67E";
+            batteryMessage.textContent =
+              "Half a tank left after a busy day Let's keep tonight soft, comforting, and completely unhurried";
+          } else if (num <= 80) {
+            batteryFill.style.backgroundColor = "#E8C07D";
+            batteryMessage.textContent =
+              "You're holding ache se tonight my love, let's keep the energy warm, gentle and easy";
+          } else {
+            batteryFill.style.backgroundColor = "#8CD4A9";
+            batteryMessage.textContent =
+              "Fully charged and glowing! I love seeing you with this much good energy tonight!";
+          }
+        }
+
+        batterySlider.addEventListener("input", (e) => {
+          state.battery = Number(e.target.value);
+          updateBattery(state.battery);
+        });
+
+        // Late-Night Craving Picker
+        const cravingGrid = document.getElementById("craving-pills-grid");
+        const cravingReply = document.getElementById("craving-reply");
+
+        function renderCravings() {
+          cravingGrid.innerHTML = "";
+          CRAVING_OPTIONS.forEach((c) => {
+            const active = state.craving === c.label;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition active:scale-95 ${
+              active
+                ? "bg-gradient-to-r from-warmRose to-[#F19A8E] text-white border-transparent shadow-xs"
+                : "bg-white/90 text-berry border-warmRose/25 hover:bg-petal"
+            }`;
+            btn.textContent = `${c.icon} ${c.label}`;
+            btn.addEventListener("click", () => {
+              state.craving = c.label;
+              cravingReply.textContent = `✨ ${c.note}`;
+              cravingReply.classList.remove("hidden");
+              renderCravings();
+            });
+            cravingGrid.appendChild(btn);
+          });
+        }
+
+        // Live VC "This or That"
+        const totRoundBadge = document.getElementById("tot-round-badge");
+        const totPrompt = document.getElementById("tot-prompt");
+        const totOptionA = document.getElementById("tot-option-a");
+        const totOptionB = document.getElementById("tot-option-b");
+        const totIconA = document.getElementById("tot-icon-a");
+        const totLabelA = document.getElementById("tot-label-a");
+        const totTagA = document.getElementById("tot-tag-a");
+        const totIconB = document.getElementById("tot-icon-b");
+        const totLabelB = document.getElementById("tot-label-b");
+        const totTagB = document.getElementById("tot-tag-b");
+        const totDots = document.getElementById("tot-dots");
+        const btnTotCountdown = document.getElementById("btn-tot-countdown");
+        const totCountdownText = document.getElementById("tot-countdown-text");
+        const btnTotPrev = document.getElementById("btn-tot-prev");
+        const btnTotNext = document.getElementById("btn-tot-next");
+
+        function renderThisOrThat() {
+          const r = THIS_OR_THAT_ROUNDS[state.totRound];
+          const pick = state.totPicks[state.totRound];
+
+          totRoundBadge.textContent = `Round ${state.totRound + 1} of ${THIS_OR_THAT_ROUNDS.length}`;
+          totPrompt.textContent = r.prompt;
+          totIconA.textContent = r.emojiA || r.iconA;
+          totLabelA.textContent = r.labelA;
+          totIconB.textContent = r.emojiB || r.iconB;
+          totLabelB.textContent = r.labelB;
+
+          if (pick === "A") {
+            totOptionA.classList.add(
+              "bg-petal",
+              "border-warmRose",
+              "shadow-soft",
+            );
+            totOptionA.classList.remove("bg-white/90", "border-warmRose/25");
+            totTagA.textContent = "✓ Locked in!";
+            totTagA.classList.add("text-roseDeep");
+          } else {
+            totOptionA.classList.remove(
+              "bg-petal",
+              "border-warmRose",
+              "shadow-soft",
+            );
+            totOptionA.classList.add("bg-white/90", "border-warmRose/25");
+            totTagA.textContent = "Tap to lock your pick";
+            totTagA.classList.remove("text-roseDeep");
+          }
+
+          if (pick === "B") {
+            totOptionB.classList.add(
+              "bg-petal",
+              "border-warmRose",
+              "shadow-soft",
+            );
+            totOptionB.classList.remove("bg-white/90", "border-warmRose/25");
+            totTagB.textContent = "✓ Locked in!";
+            totTagB.classList.add("text-roseDeep");
+          } else {
+            totOptionB.classList.remove(
+              "bg-petal",
+              "border-warmRose",
+              "shadow-soft",
+            );
+            totOptionB.classList.add("bg-white/90", "border-warmRose/25");
+            totTagB.textContent = "Tap to lock your pick";
+            totTagB.classList.remove("text-roseDeep");
+          }
+
+          totDots.innerHTML = THIS_OR_THAT_ROUNDS.map(
+            (_, idx) =>
+              `<span class="w-2.5 h-2.5 rounded-full transition ${
+                idx === state.totRound
+                  ? "bg-warmRose scale-125"
+                  : "bg-warmRose/25"
+              }"></span>`,
+          ).join("");
+
+          btnTotPrev.disabled = state.totRound === 0;
+          btnTotNext.textContent =
+            state.totRound === THIS_OR_THAT_ROUNDS.length - 1
+              ? "Back to Round 1 ↻"
+              : "Next Round →";
+        }
+
+        totOptionA.addEventListener("click", () => {
+          state.totPicks[state.totRound] = "A";
+          renderThisOrThat();
+        });
+
+        totOptionB.addEventListener("click", () => {
+          state.totPicks[state.totRound] = "B";
+          renderThisOrThat();
+        });
+
+        btnTotCountdown.addEventListener("click", (e) => {
+          if (state.totCountingDown) return;
+          state.totCountingDown = true;
+          const rect = e.currentTarget.getBoundingClientRect();
+
+          let count = 3;
+          totCountdownText.textContent = `Get ready... ${count} 🎙️`;
+
+          const interval = setInterval(() => {
+            count--;
+            if (count > 0) {
+              totCountdownText.textContent = `Get ready... ${count} 🎙️`;
+            } else {
+              clearInterval(interval);
+              totCountdownText.textContent = "SAY IT TOGETHER NOW! 💕🎙️";
+              launchHeartBurst(rect.left + rect.width / 2, rect.top, 30);
+              setTimeout(() => {
+                totCountdownText.textContent = "3, 2, 1 — Say It Together! 🎙️";
+                state.totCountingDown = false;
+              }, 2200);
+            }
+          }, 700);
+        });
+
+        btnTotPrev.addEventListener("click", () => {
+          if (state.totRound > 0) {
+            state.totRound--;
+            renderThisOrThat();
+          }
+        });
+
+        btnTotNext.addEventListener("click", () => {
+          state.totRound = (state.totRound + 1) % THIS_OR_THAT_ROUNDS.length;
+          renderThisOrThat();
+        });
+
+        // 4 Memory 3D Flip Cards
+        const memoryFlipGrid = document.getElementById("memory-flip-grid");
+
+        function renderMemoryFlipCards() {
+          memoryFlipGrid.innerHTML = "";
+          CONFIG.MEMORIES.forEach((mem) => {
+            const wrap = document.createElement("div");
+            wrap.className = "flip-perspective h-48 sm:h-52";
+            wrap.innerHTML = `
+            <div class="flip-card w-full h-full cursor-pointer" role="button" tabindex="0" aria-label="Flip memory card">
+              <div class="flip-inner">
+                <div class="flip-face bg-creamyIvory border border-warmRose/25 p-6 flex flex-col items-center justify-center text-center hover:border-warmRose/60 transition">
+                  <span class="w-11 h-11 rounded-2xl bg-petal flex items-center justify-center text-2xl mb-2.5">${mem.icon}</span>
+                  <h4 class="font-serif text-base sm:text-lg font-bold text-berry leading-snug">${escapeHtml(mem.frontTitle)}</h4>
+                  <span class="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-roseDeep">Tap to flip ↻</span>
+                </div>
+                <div class="flip-face flip-back bg-gradient-to-br from-warmRose to-[#F19A8E] text-white p-6 flex flex-col items-center justify-center text-center shadow-glow">
+                  <p class="text-xs sm:text-sm font-medium leading-relaxed">“${escapeHtml(mem.backNote)}”</p>
+                  <span class="mt-2.5 font-hand text-xl text-white/95">One of my favorite feelings ♡</span>
+                </div>
+              </div>
+            </div>
+          `;
+            const card = wrap.querySelector(".flip-card");
+            const flip = () => card.classList.toggle("is-flipped");
+            card.addEventListener("click", flip);
+            card.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                flip();
+              }
+            });
+            memoryFlipGrid.appendChild(wrap);
+          });
+        }
+
+        document
+          .getElementById("btn-unlock-deeptalk")
+          .addEventListener("click", (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            launchHeartBurst(rect.left + rect.width / 2, rect.top, 40);
+            unlockUpToChapter(3, true);
+            showToast(
+              "Chapter 3 unlocked! Take your time talking through each question ♡",
+              "💭",
+            );
+          });
+
+        /* =======================================================
+         CHAPTER 3: STRICTLY GATED 9 DEEP QUESTIONS (NO TYPING)
+      ======================================================== */
+        const dtCardShell = document.getElementById("deeptalk-card-shell");
+        const dtBadge = document.getElementById("dt-badge");
+        const dtTheme = document.getElementById("dt-theme");
+        const dtProgressDots = document.getElementById("dt-progress-dots");
+        const dtQuestionText = document.getElementById("dt-question-text");
+        const dtSubhint = document.getElementById("dt-subhint");
+        const dtTimerRing = document.getElementById("dt-timer-ring");
+        const dtTimerNumber = document.getElementById("dt-timer-number");
+        const dtTimerTitle = document.getElementById("dt-timer-title");
+        const dtTimerSubtitle = document.getElementById("dt-timer-subtitle");
+        const dtCheck1 = document.getElementById("dt-check-1");
+        const dtCheck2 = document.getElementById("dt-check-2");
+        const btnDtNext = document.getElementById("btn-dt-next");
+        const btnDtNextIcon = document.getElementById("btn-dt-next-icon");
+        const btnDtNextLabel = document.getElementById("btn-dt-next-label");
+        const dtGateStatus = document.getElementById("dt-gate-status");
+
+        const TIMER_CIRCUMFERENCE = 2 * Math.PI * 34; // ~213.63
+
+        function updateTimerRingUI() {
+          const total = 20;
+          const fraction = Math.max(0, state.dtSecondsLeft) / total;
+          const offset = TIMER_CIRCUMFERENCE * (1 - fraction);
+          dtTimerRing.style.strokeDashoffset = offset;
+
+          if (state.dtSecondsLeft > 0) {
+            dtTimerNumber.textContent = `${state.dtSecondsLeft}s`;
+            dtTimerRing.style.stroke = "#E5738A";
+            dtTimerTitle.textContent =
+              "Talk this out together on call first...";
+          } else {
+            dtTimerNumber.textContent = "♡";
+            dtTimerRing.style.stroke = "#7CC99E";
+            dtTimerTitle.textContent =
+              "Discussion window ready — take as long as you need ♡";
+          }
+
+          evaluateDeepTalkGate();
+        }
+
+        function evaluateDeepTalkGate() {
+          const timerDone = state.dtSecondsLeft <= 0;
+          const bothChecked = state.dtCheck1 && state.dtCheck2;
+          const unlocked = timerDone && bothChecked;
+
+          if (unlocked) {
+            btnDtNext.setAttribute("aria-disabled", "false");
+            btnDtNext.className =
+              "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-sm sm:text-base font-semibold transition bg-gradient-to-r from-roseDeep via-warmRose to-[#F19A8E] text-white shadow-glow hover:scale-[1.03] active:scale-95 cursor-pointer";
+            btnDtNextIcon.textContent =
+              state.dtIndex === DEEP_QUESTIONS.length - 1 ? "✨" : "💗";
+            dtGateStatus.textContent =
+              "Unlocked! Move on whenever you are both ready ♡";
+          } else {
+            btnDtNext.setAttribute("aria-disabled", "true");
+            btnDtNext.className =
+              "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-sm sm:text-base font-semibold transition bg-petal/80 text-berrySoft/60 border border-warmRose/20 cursor-not-allowed";
+            btnDtNextIcon.textContent = "🔒";
+
+            if (!timerDone && !bothChecked) {
+              dtGateStatus.textContent = `Waiting for the ${state.dtSecondsLeft}s discussion timer & both heart confirmations above ♡`;
+            } else if (!timerDone) {
+              dtGateStatus.textContent = `Keep talking together for ${state.dtSecondsLeft} more seconds before moving on ♡`;
+            } else {
+              dtGateStatus.textContent =
+                "Check both mutual confirmation toggles above to unlock the next question ♡";
+            }
+          }
+        }
+
+        function startDeepTalkQuestion(index) {
+          state.dtIndex = index;
+          state.dtSecondsLeft = 20;
+          state.dtCheck1 = false;
+          state.dtCheck2 = false;
+          dtCheck1.checked = false;
+          dtCheck2.checked = false;
+
+          const qObj = DEEP_QUESTIONS[index];
+          dtBadge.textContent = `Question ${index + 1} of ${DEEP_QUESTIONS.length}`;
+          dtTheme.textContent = `• ${qObj.theme}`;
+          dtQuestionText.textContent = `“${qObj.question}”`;
+          dtSubhint.textContent = qObj.hint;
+
+          btnDtNextLabel.textContent =
+            index === DEEP_QUESTIONS.length - 1
+              ? "Complete Heart-to-Heart & Unlock Next Chapters ✨"
+              : "Next Question →";
+
+          dtProgressDots.innerHTML = DEEP_QUESTIONS.map((_, idx) => {
+            if (idx < index) {
+              return `<span class="w-2.5 h-2.5 rounded-full bg-softGold"></span>`;
+            }
+            if (idx === index) {
+              return `<span class="w-3.5 h-2.5 rounded-full bg-warmRose"></span>`;
+            }
+            return `<span class="w-2.5 h-2.5 rounded-full bg-warmRose/25"></span>`;
+          }).join("");
+
+          clearInterval(state.dtTimerInterval);
+          updateTimerRingUI();
+
+          state.dtTimerInterval = setInterval(() => {
+            if (state.dtSecondsLeft > 0) {
+              state.dtSecondsLeft--;
+              updateTimerRingUI();
+            } else {
+              clearInterval(state.dtTimerInterval);
+            }
+          }, 1000);
+        }
+
+        dtCheck1.addEventListener("change", (e) => {
+          state.dtCheck1 = e.target.checked;
+          evaluateDeepTalkGate();
+        });
+
+        dtCheck2.addEventListener("change", (e) => {
+          state.dtCheck2 = e.target.checked;
+          evaluateDeepTalkGate();
+        });
+
+        btnDtNext.addEventListener("click", (e) => {
+          const timerDone = state.dtSecondsLeft <= 0;
+          const bothChecked = state.dtCheck1 && state.dtCheck2;
+
+          if (!timerDone || !bothChecked) {
+            dtCardShell.classList.remove("animate-shake");
+            void dtCardShell.offsetWidth;
+            dtCardShell.classList.add("animate-shake");
+
+            if (!timerDone) {
+              showToast(
+                `Let's talk this out on call for ${state.dtSecondsLeft}s more before moving ahead ♡`,
+                "⏳",
+              );
+            } else {
+              showToast(
+                "Please toggle both heart confirmations once we’ve both shared & listened ♡",
+                "💗",
+              );
+            }
+            return;
+          }
+
+          const rect = e.currentTarget.getBoundingClientRect();
+          if (state.dtIndex < DEEP_QUESTIONS.length - 1) {
+            launchHeartBurst(rect.left + rect.width / 2, rect.top, 22);
+            startDeepTalkQuestion(state.dtIndex + 1);
+            dtCardShell.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            // Completed all 9 questions -> Unlock Chapters 4, 5 & 6!
+            launchHeartBurst(
+              window.innerWidth * 0.5,
+              window.innerHeight * 0.35,
+              65,
+            );
+            unlockUpToChapter(6, false);
+            updateProgressUI(4);
+            chapterSections[4].scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+            showToast(
+              "All 9 questions shared! Chapters 4, 5 & 6 are now unlocked for you ✨",
+              "💕",
+            );
+          }
+        });
+
+        /* =======================================================
+         CHAPTER 4: SAFE SPACE FLIP CARDS & TAP-TO-SEAL PROMISES
+      ======================================================== */
+        const reassuranceFlipGrid = document.getElementById(
+          "reassurance-flip-grid",
+        );
+        const promisesGrid = document.getElementById("promises-grid");
+
+        function renderReassuranceCards() {
+          reassuranceFlipGrid.innerHTML = "";
+          REASSURANCE_CARDS.forEach((rc) => {
+            const wrap = document.createElement("div");
+            wrap.className = "flip-perspective h-56 sm:h-60";
+            wrap.innerHTML = `
+            <div class="flip-card w-full h-full cursor-pointer" role="button" tabindex="0" aria-label="Flip reassurance card: ${escapeHtml(rc.title)}">
+              <div class="flip-inner">
+                <div class="flip-face glass-card p-6 flex flex-col items-center justify-center text-center border border-warmRose/25 hover:border-warmRose/55 transition">
+                  <span class="w-12 h-12 rounded-2xl bg-petal flex items-center justify-center text-2xl mb-3">${rc.icon}</span>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-berry">${escapeHtml(rc.title)}</h3>
+                  <span class="mt-3 text-[11px] font-bold uppercase tracking-wider text-roseDeep">Tap to flip ↻</span>
+                </div>
+                <div class="flip-face flip-back bg-gradient-to-br ${rc.gradient} text-white p-5 sm:p-6 flex flex-col items-center justify-center text-center shadow-glow">
+                  <p class="text-xs sm:text-sm font-medium leading-relaxed">${escapeHtml(rc.back)}</p>
+                  <span class="mt-3 font-hand text-xl text-white/95">${escapeHtml(rc.sign)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+            const card = wrap.querySelector(".flip-card");
+            const flip = () => card.classList.toggle("is-flipped");
+            card.addEventListener("click", flip);
+            card.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                flip();
+              }
+            });
+            reassuranceFlipGrid.appendChild(wrap);
+          });
+        }
+
+        function renderPromises() {
+          promisesGrid.innerHTML = "";
+          PROMISES_LIST.forEach((text) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              "p-5 rounded-2xl bg-creamyIvory border border-warmRose/25 text-left transition hover:border-warmRose flex items-center justify-between gap-4 active:scale-[0.98]";
+            btn.innerHTML = `
+            <span class="text-xs sm:text-sm font-semibold text-berry leading-relaxed">${escapeHtml(text)}</span>
+            <span class="seal-badge shrink-0 px-3 py-2 rounded-full bg-petal text-roseDeep text-xs font-bold border border-warmRose/25 transition">
+              Tap to Seal 🤍
+            </span>
+          `;
+            btn.addEventListener("click", (e) => {
+              const isSealed = btn.classList.toggle("is-sealed");
+              const badge = btn.querySelector(".seal-badge");
+              if (isSealed) {
+                btn.classList.remove("bg-creamyIvory", "border-warmRose/25");
+                btn.classList.add(
+                  "bg-gradient-to-r",
+                  "from-petal/90",
+                  "to-goldLight/80",
+                  "border-softGold",
+                  "shadow-goldGlow",
+                );
+                badge.className =
+                  "seal-badge shrink-0 px-3.5 py-2 rounded-full bg-gradient-to-r from-roseDeep via-warmRose to-softGold text-white text-xs font-bold shadow-sm stamp-anim";
+                badge.textContent = "Sealed with Love ♡";
+                const rect = e.currentTarget.getBoundingClientRect();
+                launchHeartBurst(
+                  rect.left + rect.width - 50,
+                  rect.top + rect.height / 2,
+                  20,
+                );
+              } else {
+                btn.classList.add("bg-creamyIvory", "border-warmRose/25");
+                btn.classList.remove(
+                  "bg-gradient-to-r",
+                  "from-petal/90",
+                  "to-goldLight/80",
+                  "border-softGold",
+                  "shadow-goldGlow",
+                );
+                badge.className =
+                  "seal-badge shrink-0 px-3 py-2 rounded-full bg-petal text-roseDeep text-xs font-bold border border-warmRose/25 transition";
+                badge.textContent = "Tap to Seal 🤍";
+              }
+            });
+            promisesGrid.appendChild(btn);
+          });
+        }
+
+        /* =======================================================
+         CHAPTER 5: CLAIMABLE PERFORATED FUTURE DATE TICKETS
+      ======================================================== */
+        const futureTicketsGrid = document.getElementById(
+          "future-tickets-grid",
+        );
+        const claimedTicketsBadge = document.getElementById(
+          "claimed-tickets-badge",
+        );
+
+        function renderFutureTickets() {
+          futureTicketsGrid.innerHTML = "";
+          FUTURE_TICKETS.forEach((t, idx) => {
+            const claimed = state.claimedTickets.includes(idx);
+            const card = document.createElement("div");
+            card.className = `date-ticket rounded-2xl p-5 flex flex-col justify-between ${claimed ? "claimed" : ""}`;
+            card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-bold text-softGold mb-2">
+                <span>${t.code}</span>
+                <span>ADMIT TWO ♡</span>
+              </div>
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="text-2xl">${t.icon}</span>
+                <h4 class="font-serif text-base sm:text-lg font-bold text-berry leading-snug">${escapeHtml(t.title)}</h4>
+              </div>
+              <p class="text-xs text-berrySoft leading-relaxed">${escapeHtml(t.desc)}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-dashed border-warmRose/30 text-center">
+              <button
+                type="button"
+                class="claim-btn w-full py-2.5 px-4 rounded-xl text-xs font-bold transition active:scale-95 ${
+                  claimed
+                    ? "bg-gradient-to-r from-warmRose to-softGold text-white shadow-xs stamp-anim"
+                    : "bg-white hover:bg-petal text-roseDeep border border-warmRose/30"
+                }"
+              >
+                ${claimed ? "CLAIMED FOR US ✓ ♡" : "Claim Ticket 🎟️"}
+              </button>
+            </div>
+          `;
+
+            card.querySelector(".claim-btn").addEventListener("click", (e) => {
+              const pos = state.claimedTickets.indexOf(idx);
+              if (pos === -1) {
+                state.claimedTickets.push(idx);
+                const rect = e.currentTarget.getBoundingClientRect();
+                launchHeartBurst(rect.left + rect.width / 2, rect.top, 24);
+                showToast(
+                  `Ticket claimed: "${t.title}" — it’s a date! 🎟️`,
+                  "💕",
+                );
+              } else {
+                state.claimedTickets.splice(pos, 1);
+              }
+              renderFutureTickets();
+            });
+
+            futureTicketsGrid.appendChild(card);
+          });
+
+          claimedTicketsBadge.textContent = `${state.claimedTickets.length} / ${FUTURE_TICKETS.length} Claimed`;
+        }
+
+        /* =======================================================
+         CHAPTER 6: 3D WAX-SEALED LETTER & HUG CELEBRATION
+      ======================================================== */
+        const envelopeWrapper = document.getElementById("envelope-wrapper");
+        const envelopeHint = document.getElementById("envelope-hint");
+        const letterContent = document.getElementById("letter-content");
+        const btnHugBack = document.getElementById("btn-hug-back");
+        const closingScreen = document.getElementById("closing-screen");
+        const navHugBtn = document.getElementById("nav-hug-btn");
+
+        function openLetterEnvelope() {
+          if (envelopeWrapper.classList.contains("opened")) return;
+          envelopeWrapper.classList.add("opened");
+          envelopeHint.classList.add("opacity-0", "transition");
+          letterContent.classList.add("is-open");
+
+          const rect = envelopeWrapper.getBoundingClientRect();
+          launchHeartBurst(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+            38,
+          );
+          showToast("Wax seal broken... read it slowly 💌", "💕");
+        }
+
+        envelopeWrapper.addEventListener("click", openLetterEnvelope);
+        envelopeWrapper.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLetterEnvelope();
+          }
+        });
+
+        btnHugBack.addEventListener("click", (e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          launchHeartBurst(rect.left + rect.width / 2, rect.top, 60);
+          setTimeout(() => {
+            launchHeartBurst(
+              window.innerWidth * 0.25,
+              window.innerHeight * 0.45,
+              32,
+            );
+            launchHeartBurst(
+              window.innerWidth * 0.75,
+              window.innerHeight * 0.45,
+              32,
+            );
+          }, 260);
+          setTimeout(() => {
+            launchHeartBurst(
+              window.innerWidth * 0.5,
+              window.innerHeight * 0.3,
+              40,
+            );
+          }, 520);
+
+          closingScreen.classList.remove("hidden");
+          closingScreen.scrollIntoView({ behavior: "smooth", block: "center" });
+          showToast("Hug received! Look up at the camera right now 💕", "🫂");
+        });
+
+        navHugBtn.addEventListener("click", (e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          launchHeartBurst(rect.left + rect.width / 2, rect.bottom + 12, 36);
+          showToast(
+            "Sending you the biggest, warmest hug through the screen! 🫂",
+            "💗",
+          );
+        });
+
+        /* =======================================================
+         AMBIENT BOKEH & FLOATING HEARTS CANVAS ANIMATIONS
+      ======================================================== */
+        const bgCanvas = document.getElementById("bg-canvas");
+        const bgCtx = bgCanvas.getContext("2d");
+        const burstCanvas = document.getElementById("burst-canvas");
+        const burstCtx = burstCanvas.getContext("2d");
+
+        let bgParticles = [];
+        let burstParticles = [];
+
+        function resizeCanvases() {
+          bgCanvas.width = window.innerWidth;
+          bgCanvas.height = window.innerHeight;
+          burstCanvas.width = window.innerWidth;
+          burstCanvas.height = window.innerHeight;
+        }
+
+        function initBgParticles() {
+          bgParticles = [];
+          const count = window.innerWidth < 640 ? 20 : 32;
+          const colors = [
+            "rgba(229, 115, 138, 0.20)",
+            "rgba(255, 214, 194, 0.38)",
+            "rgba(217, 160, 91, 0.16)",
+          ];
+
+          for (let i = 0; i < count; i++) {
+            const r = Math.random();
+            bgParticles.push({
+              x: Math.random() * bgCanvas.width,
+              y: Math.random() * bgCanvas.height,
+              size: r < 0.5 ? Math.random() * 18 + 10 : Math.random() * 6 + 4,
+              speedY: -(Math.random() * 0.32 + 0.12),
+              driftX: (Math.random() - 0.5) * 0.22,
+              type: r < 0.5 ? "bokeh" : "heart",
+              color: colors[Math.floor(Math.random() * colors.length)],
+              phase: Math.random() * Math.PI * 2,
+            });
+          }
+        }
+
+        function drawHeart(ctx, x, y, size, color, alpha = 1) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          ctx.translate(x, y);
+          ctx.beginPath();
+          const topCurve = size * 0.3;
+          ctx.moveTo(0, topCurve);
+          ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurve);
+          ctx.bezierCurveTo(
+            -size / 2,
+            (size + topCurve) / 2,
+            0,
+            (size + topCurve) / 1.4,
+            0,
+            size,
+          );
+          ctx.bezierCurveTo(
+            0,
+            (size + topCurve) / 1.4,
+            size / 2,
+            (size + topCurve) / 2,
+            size / 2,
+            topCurve,
+          );
+          ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurve);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function animateBg() {
+          bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+          bgParticles.forEach((p) => {
+            p.y += p.speedY;
+            p.phase += 0.015;
+            p.x += p.driftX + Math.sin(p.phase) * 0.14;
+
+            if (p.y < -30) {
+              p.y = bgCanvas.height + 24;
+              p.x = Math.random() * bgCanvas.width;
+            }
+
+            if (p.type === "bokeh") {
+              bgCtx.beginPath();
+              bgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              bgCtx.fillStyle = p.color;
+              bgCtx.fill();
+            } else {
+              drawHeart(bgCtx, p.x, p.y, p.size * 1.4, p.color);
+            }
+          });
+          requestAnimationFrame(animateBg);
+        }
+
+        function launchHeartBurst(originX, originY, count = 34) {
+          const palette = [
+            "#E5738A",
+            "#F19A8E",
+            "#D9A05B",
+            "#F4A6B8",
+            "#FFD6C2",
+          ];
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 5.2 + 1.8;
+            burstParticles.push({
+              x: originX,
+              y: originY,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 2.3,
+              gravity: 0.08,
+              size: Math.random() * 10 + 7,
+              color: palette[Math.floor(Math.random() * palette.length)],
+              alpha: 1,
+              decay: Math.random() * 0.012 + 0.01,
+              isSparkle: Math.random() < 0.25,
+            });
+          }
+        }
+
+        function animateBursts() {
+          burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+          for (let i = burstParticles.length - 1; i >= 0; i--) {
+            const p = burstParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+              burstParticles.splice(i, 1);
+              continue;
+            }
+
+            if (p.isSparkle) {
+              burstCtx.save();
+              burstCtx.globalAlpha = p.alpha;
+              burstCtx.fillStyle = p.color;
+              burstCtx.beginPath();
+              burstCtx.arc(p.x, p.y, p.size * 0.35, 0, Math.PI * 2);
+              burstCtx.fill();
+              burstCtx.restore();
+            } else {
+              drawHeart(burstCtx, p.x, p.y, p.size, p.color, p.alpha);
+            }
+          }
+          requestAnimationFrame(animateBursts);
+        }
+
+        /* =======================================================
+         INITIALIZE ON WINDOW LOAD
+      ======================================================== */
+        window.addEventListener("resize", () => {
+          resizeCanvases();
+          initBgParticles();
+        });
+
+        window.onload = function () {
+          resizeCanvases();
+          initBgParticles();
+          animateBg();
+          animateBursts();
+
+          applyConfig();
+          updateProgressUI(1);
+          renderChecklist();
+          renderWarmupMoods();
+          updateBattery(state.battery);
+          renderCravings();
+          renderThisOrThat();
+          renderMemoryFlipCards();
+          renderReassuranceCards();
+          renderPromises();
+          renderFutureTickets();
+        };
+      })();
+    </script>
+  </body>
+</html>
